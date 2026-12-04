@@ -7,11 +7,10 @@ public class Course {
 
     private String courseCode;
     private int capacity;
-
     private Set<String> enrolledStudents;
+    private Set<String> prerequisites;
 
     public Course(String courseCode, int capacity) {
-
         if (capacity < 0) {
             throw new IllegalArgumentException(
                     "Capacity cannot be negative"
@@ -21,6 +20,37 @@ public class Course {
         this.courseCode = courseCode;
         this.capacity = capacity;
         this.enrolledStudents = new HashSet<>();
+        this.prerequisites = new HashSet<>();
+    }
+
+    public void addPrerequisite(String prerequisiteCourseCode) {
+        if (prerequisiteCourseCode != null && !prerequisiteCourseCode.isBlank()) {
+            prerequisites.add(prerequisiteCourseCode.trim().toUpperCase());
+        }
+    }
+
+    public boolean hasPrerequisitesMet(Student student) {
+        if (student == null) {
+            return false;
+        }
+        for (String prereq : prerequisites) {
+            if (!student.hasCompletedCourse(prereq)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public EnrollmentResult enrollStudent(Student student) {
+        if (student == null || !student.isEligible()) {
+            return EnrollmentResult.NOT_ELIGIBLE;
+        }
+
+        if (!hasPrerequisitesMet(student)) {
+            return EnrollmentResult.PREREQUISITES_NOT_MET;
+        }
+
+        return enrollStudent(student.getStudentId());
     }
 
     public EnrollmentResult enrollStudent(String studentId) {
