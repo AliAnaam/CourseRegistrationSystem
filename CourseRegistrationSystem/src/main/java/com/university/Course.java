@@ -3,12 +3,16 @@ package com.university;
 import java.util.HashSet;
 import java.util.Set;
 
+import java.util.Queue;
+import java.util.ArrayDeque;
+
 public class Course {
 
     private String courseCode;
     private int capacity;
     private Set<String> enrolledStudents;
     private Set<String> prerequisites;
+    private Queue<String> waitlist;
 
     public Course(String courseCode, int capacity) {
         if (capacity < 0) {
@@ -21,6 +25,7 @@ public class Course {
         this.capacity = capacity;
         this.enrolledStudents = new HashSet<>();
         this.prerequisites = new HashSet<>();
+        this.waitlist = new ArrayDeque<>();
     }
 
     public void addPrerequisite(String prerequisiteCourseCode) {
@@ -85,5 +90,64 @@ public class Course {
 
     public int getCapacity() {
         return capacity;
+    }
+
+    public int getWaitlistCount() {
+        return waitlist.size();
+    }
+
+    public boolean isWaitlisted(String studentId) {
+        return waitlist.contains(studentId);
+    }
+
+        public boolean joinWaitlist(Student student) {
+
+        if (student == null || !student.isEligible()) {
+            return false;
+        }
+
+        if (!hasPrerequisitesMet(student)) {
+            return false;
+        }
+
+        String studentId = student.getStudentId();
+
+        if (studentId == null || studentId.isBlank()) {
+            return false;
+        }
+
+        if (enrolledStudents.contains(studentId)) {
+            return false;
+        }
+
+        if (waitlist.contains(studentId)) {
+            return false;
+        }
+
+        if (!isFull()) {
+            return false;
+        }
+
+        waitlist.offer(studentId);
+        return true;
+    }
+
+        private void promoteNextStudent() {
+        if (!isFull() && !waitlist.isEmpty()) {
+            String studentId = waitlist.poll();
+            enrolledStudents.add(studentId);
+        }
+    }
+        public boolean withdrawStudent(String studentId) {
+        if (!enrolledStudents.remove(studentId)) {
+            return false;
+        }
+
+        promoteNextStudent();
+        return true;
+    }
+
+    public boolean isEnrolled(String studentId) {
+        return enrolledStudents.contains(studentId);
     }
 }
