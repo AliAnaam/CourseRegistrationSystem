@@ -15,6 +15,12 @@ public class Course {
     private Queue<String> waitlist;
 
     public Course(String courseCode, int capacity) {
+        if (!isValidCourseCode(courseCode)) {
+            throw new IllegalArgumentException(
+                    "Invalid course code: must be 2-4 capital letters and 3 digits"
+            );
+        }
+
         if (capacity < 0) {
             throw new IllegalArgumentException(
                     "Capacity cannot be negative"
@@ -149,5 +155,10 @@ public class Course {
 
     public boolean isEnrolled(String studentId) {
         return enrolledStudents.contains(studentId);
+    }
+
+    // Course code must be 2-4 capital letters followed by 3 digits, for example "SWE431"
+    public static boolean isValidCourseCode(String courseCode) {
+        return courseCode != null && courseCode.matches("[A-Z]{2,4}[0-9]{3}");
     }
 }
