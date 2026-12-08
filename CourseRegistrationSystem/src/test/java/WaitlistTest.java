@@ -101,4 +101,38 @@ class WaitlistTest {
         assertEquals(0, course.getWaitlistCount());
         assertFalse(course.isFull());
     }
+
+
+    @Test
+    void shouldRejectNullStudent() {
+        Course course = new Course("SWE201", 1);
+        course.enrollStudent("2024001");
+
+        assertFalse(course.joinWaitlist(null));
+        assertEquals(0, course.getWaitlistCount());
+    }
+
+    @Test
+    void shouldRejectStudentWithMissingPrerequisites() {
+        Course course = new Course("SWE301", 1);
+        course.addPrerequisite("SWE201");
+        course.enrollStudent("2024001");
+
+        Student student = new Student("2024002", true);
+
+        assertFalse(course.joinWaitlist(student));
+        assertEquals(0, course.getWaitlistCount());
+    }
+
+    @Test
+    void shouldRejectStudentAlreadyEnrolled() {
+        Course course = new Course("SWE201", 2);
+        course.enrollStudent("2024001");
+
+        Student student = new Student("2024001", true);
+
+        assertFalse(course.joinWaitlist(student));
+        assertEquals(0, course.getWaitlistCount());
+    }
+
 }
