@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class EligibilityAndPrerequisitesTest {
 
     @Test
-    void 	() {
+    void shouldEnrollWhenPrerequisiteIsCompleted() {
         Course course = new Course("SWE301", 25);
         course.addPrerequisite("SWE201");
 
