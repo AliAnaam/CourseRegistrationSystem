@@ -1,4 +1,24 @@
-## Member 3 – Testing, Capacity, and Control Flow Analysis
+## Member 2 – Student Eligibility and Prerequisite Validation
+
+### Implementation
+- Implemented student eligibility verification logic before course enrollment in `Course.java` (and `Student.java`).
+- Enforced prerequisite validation rules to ensure students meet all required prior coursework before registering.
+- Handled edge cases for missing, incomplete, or invalid prerequisite records and ineligible student statuses.
+
+### Test Design
+
+| Test scenario | Expected result |
+|---|---|
+| Eligible student with all prerequisites met | Enrollment request accepted |
+| Student missing one or more prerequisites | Enrollment request rejected |
+| Course with no prerequisites | Any eligible student can enroll |
+| Ineligible student status (e.g., academic hold / inactive) | Enrollment request rejected |
+| Null or invalid student/course input | Request rejected / handled safely |
+
+### Contribution
+- Implemented eligibility and prerequisite validation logic and pushed changes via the `eligibility` branch.
+- Developed comprehensive JUnit 5 unit test cases in `EligibilityAndPrerequisitesTest.java` to verify all validation rules and boundary conditions.
+- ## Member 3 – Testing, Capacity, and Control Flow Analysis
 
 - Developed JUnit 5 test cases for course capacity management and duplicate student enrollment in `CapacityTest.java`.
 - Tested successful enrollment, course capacity limits, and attempts to enroll the same student more than once.
