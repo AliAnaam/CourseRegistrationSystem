@@ -5,6 +5,22 @@
 This project is a Java-based Course Registration System developed to demonstrate software testing techniques using JUnit 5.
 
 The system supports student enrollment, course capacity management, prerequisite validation, waitlists, and course withdrawal.
+Members:
+youssuf alshafai
+220513079
+
+Ali ISHWAYIL 
+220513018
+
+HALİT ELŞELMANİ
+220513835
+
+Ali Fuad Ali Qaid Anaam
+230513016
+
+
+Khairat Joulak
+230513449
 
 ## 2. Technologies Used
 
