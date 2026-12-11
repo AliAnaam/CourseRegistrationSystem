@@ -6,6 +6,7 @@ This project is a Java-based Course Registration System developed to demonstrate
 
 The system supports student enrollment, course capacity management, prerequisite validation, waitlists, and course withdrawal.
 Members:
+
 youssuf alshafai
 220513079
 
