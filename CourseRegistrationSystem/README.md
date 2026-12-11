@@ -1,3 +1,24 @@
+## Member 1 – Core Domain Models and Enrollment Foundation
+
+### Implementation
+- Designed and implemented the core domain entities (`Student.java`, `Course.java`, and registration/enrollment state management).
+- Enforced core invariant validation in the `Student` constructor (such as rejecting null or blank student IDs) and structured course attributes (capacity, prerequisites, enrolled students, and waitlist).
+- Established the foundational enrollment flow and shared data structures used across eligibility checks, capacity limits, waitlist handling, and withdrawal operations.
+
+### Test Design
+
+| Test scenario | Expected result |
+|---|---|
+| Valid student and course initialization | Object created with expected initial state |
+| Null or blank student ID / invalid core fields | Constructor rejects invalid input with exception |
+| Initial course state before registrations | Seats available, empty enrolled list, empty waitlist |
+| Basic enrollment state transition | Student added to enrolled list and available capacity updated |
+
+### Contribution
+- Built the foundational domain models (`Student` and `Course`) and core registration structure supporting the rest of the team's features.
+- Provided validated entity invariants that downstream components and test suites (such as `CFG` feasibility analysis and enrollment/waitlist tests) rely upon.
+
+---
 ## Member 2 – Student Eligibility and Prerequisite Validation
 
 ### Implementation
@@ -32,7 +53,26 @@
 - Identified the independent execution paths and mapped feasible paths to the corresponding JUnit test cases.
 - Explained why the null and blank student-ID paths are infeasible through the normal public API because of the validation performed by the `Student` constructor.
 - Generated and reviewed the JaCoCo test coverage report to evaluate instruction and branch coverage.
+## Member 4 – Course Withdrawal and Seat Reallocation
 
+### Implementation
+- Implemented course drop/withdrawal functionality in `Course.java` (and related registration logic) so enrolled students can withdraw from a course.
+- Freed occupied seat capacity upon student withdrawal and coordinated seat reallocation with the waitlist promotion mechanism.
+- Handled edge cases such as withdrawing a student who is not enrolled, withdrawing from a course with an empty waitlist, or null/invalid inputs.
+
+### Test Design
+
+| Test scenario | Expected result |
+|---|---|
+| Enrolled student withdraws when waitlist is empty | Student removed and available seat count increases |
+| Enrolled student withdraws when waitlist has students | Seat freed and first student in FIFO waitlist is promoted |
+| Non-enrolled student attempts withdrawal | Request rejected / state remains unchanged |
+| Null student or invalid withdrawal request | Handled safely without corrupting course state |
+| Integration with waitlist promotion (`Member 5`) | Promoted student moves from waitlist to enrolled list cleanly |
+
+### Contribution
+- Implemented student withdrawal and seat-release behavior required for full end-to-end integration with Member 5's waitlist promotion logic.
+- Added unit/integration test cases covering withdrawal scenarios and seat state transitions.
 ## Member 5 – Waitlist and Promotion
 
 ### Implementation
